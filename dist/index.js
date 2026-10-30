@@ -64,6 +64,7 @@ function Navbar({
   erpLoginHref,
   erpSignupHref,
   dashboardHref = `${directoryLoginHref.replace(/\/login$/, "")}/dashboard`,
+  onDashboardClick,
   accountMenuExtra,
   onLogout,
   onDirectoryLoginClick
@@ -183,7 +184,7 @@ function Navbar({
               }
             ),
             isAvatarMenuOpen && /* @__PURE__ */ jsxs("div", { className: "bsu-dropdown", children: [
-              /* @__PURE__ */ jsx(Link, { href: dashboardHref, className: "bsu-dropdown-item", children: "Dashboard" }),
+              onDashboardClick ? /* @__PURE__ */ jsx("button", { className: "bsu-dropdown-item", onClick: onDashboardClick, children: "Dashboard" }) : /* @__PURE__ */ jsx(Link, { href: dashboardHref, className: "bsu-dropdown-item", children: "Dashboard" }),
               accountMenuExtra,
               /* @__PURE__ */ jsx("button", { className: "bsu-dropdown-item", onClick: handleLogout, children: "Logout" })
             ] })
@@ -370,7 +371,7 @@ function Navbar({
             marginTop: "auto"
           },
           children: ready && authed ? /* @__PURE__ */ jsxs(Fragment, { children: [
-            /* @__PURE__ */ jsx(Link, { href: dashboardHref, className: "bsu-btn bsu-btn-outline", children: "Dashboard" }),
+            onDashboardClick ? /* @__PURE__ */ jsx("button", { className: "bsu-btn bsu-btn-outline", onClick: onDashboardClick, children: "Dashboard" }) : /* @__PURE__ */ jsx(Link, { href: dashboardHref, className: "bsu-btn bsu-btn-outline", children: "Dashboard" }),
             accountMenuExtra,
             /* @__PURE__ */ jsx("button", { className: "bsu-btn bsu-btn-solid", onClick: handleLogout, children: "Logout" })
           ] }) : /* @__PURE__ */ jsxs(Fragment, { children: [

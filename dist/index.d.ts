@@ -29,6 +29,8 @@ type NavbarProps = {
     erpLoginHref: string;
     erpSignupHref?: string;
     dashboardHref?: string;
+    /** When provided, Dashboard clicks call this instead of navigating to dashboardHref. */
+    onDashboardClick?: () => void;
     /** Extra items rendered in the logged-in account menu, after Dashboard and before Logout. */
     accountMenuExtra?: ReactNode;
     /** Called when the user clicks logout; should also clear any app-specific state. */
@@ -42,7 +44,7 @@ type NavbarProps = {
     onDirectoryLoginClick?: () => void;
 };
 
-declare function Navbar({ logo, homeHref, navLinks, directoryLoginHref, directorySignupHref, erpLoginHref, erpSignupHref, dashboardHref, accountMenuExtra, onLogout, onDirectoryLoginClick, }: NavbarProps): react.JSX.Element;
+declare function Navbar({ logo, homeHref, navLinks, directoryLoginHref, directorySignupHref, erpLoginHref, erpSignupHref, dashboardHref, onDashboardClick, accountMenuExtra, onLogout, onDirectoryLoginClick, }: NavbarProps): react.JSX.Element;
 
 declare const SCHOOL_TOKEN_KEY = "schoolToken";
 declare const SCHOOL_USER_KEY = "schoolUser";

@@ -15,6 +15,7 @@ export function Navbar({
   erpLoginHref,
   erpSignupHref,
   dashboardHref = `${directoryLoginHref.replace(/\/login$/, "")}/dashboard`,
+  onDashboardClick,
   accountMenuExtra,
   onLogout,
   onDirectoryLoginClick,
@@ -152,9 +153,15 @@ export function Navbar({
               </button>
               {isAvatarMenuOpen && (
                 <div className="bsu-dropdown">
-                  <Link href={dashboardHref} className="bsu-dropdown-item">
-                    Dashboard
-                  </Link>
+                  {onDashboardClick ? (
+                    <button className="bsu-dropdown-item" onClick={onDashboardClick}>
+                      Dashboard
+                    </button>
+                  ) : (
+                    <Link href={dashboardHref} className="bsu-dropdown-item">
+                      Dashboard
+                    </Link>
+                  )}
                   {accountMenuExtra}
                   <button className="bsu-dropdown-item" onClick={handleLogout}>
                     Logout
@@ -334,9 +341,15 @@ export function Navbar({
         >
           {ready && authed ? (
             <>
-              <Link href={dashboardHref} className="bsu-btn bsu-btn-outline">
-                Dashboard
-              </Link>
+              {onDashboardClick ? (
+                <button className="bsu-btn bsu-btn-outline" onClick={onDashboardClick}>
+                  Dashboard
+                </button>
+              ) : (
+                <Link href={dashboardHref} className="bsu-btn bsu-btn-outline">
+                  Dashboard
+                </Link>
+              )}
               {accountMenuExtra}
               <button className="bsu-btn bsu-btn-solid" onClick={handleLogout}>
                 Logout
