@@ -177,16 +177,6 @@ export function Navbar({
               >
                 Log In
               </button>
-              {erpSignupHref && (
-                <Link
-                  href={erpSignupHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bsu-btn bsu-btn-solid"
-                >
-                  Signup
-                </Link>
-              )}
             </div>
           )}
         </div>
@@ -367,16 +357,6 @@ export function Navbar({
               >
                 Log In
               </button>
-              {(directorySignupHref || erpSignupHref) && (
-                <Link
-                  href={erpSignupHref ?? directorySignupHref ?? "#"}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bsu-btn bsu-btn-solid"
-                >
-                  Signup
-                </Link>
-              )}
             </>
           )}
         </div>

@@ -188,26 +188,14 @@ function Navbar({
               accountMenuExtra,
               /* @__PURE__ */ jsx("button", { className: "bsu-dropdown-item", onClick: handleLogout, children: "Logout" })
             ] })
-          ] }) : /* @__PURE__ */ jsxs("div", { style: { display: "flex", alignItems: "center", gap: "0.5rem" }, children: [
-            /* @__PURE__ */ jsx(
-              "button",
-              {
-                className: "bsu-btn bsu-btn-outline",
-                onClick: handleLoginClick,
-                children: "Log In"
-              }
-            ),
-            erpSignupHref && /* @__PURE__ */ jsx(
-              Link,
-              {
-                href: erpSignupHref,
-                target: "_blank",
-                rel: "noopener noreferrer",
-                className: "bsu-btn bsu-btn-solid",
-                children: "Signup"
-              }
-            )
-          ] })
+          ] }) : /* @__PURE__ */ jsx("div", { style: { display: "flex", alignItems: "center", gap: "0.5rem" }, children: /* @__PURE__ */ jsx(
+            "button",
+            {
+              className: "bsu-btn bsu-btn-outline",
+              onClick: handleLoginClick,
+              children: "Log In"
+            }
+          ) })
         }
       ),
       /* @__PURE__ */ jsxs(
@@ -374,30 +362,18 @@ function Navbar({
             onDashboardClick ? /* @__PURE__ */ jsx("button", { className: "bsu-btn bsu-btn-outline", onClick: onDashboardClick, children: "Dashboard" }) : /* @__PURE__ */ jsx(Link, { href: dashboardHref, className: "bsu-btn bsu-btn-outline", children: "Dashboard" }),
             accountMenuExtra,
             /* @__PURE__ */ jsx("button", { className: "bsu-btn bsu-btn-solid", onClick: handleLogout, children: "Logout" })
-          ] }) : /* @__PURE__ */ jsxs(Fragment, { children: [
-            /* @__PURE__ */ jsx(
-              "button",
-              {
-                type: "button",
-                className: "bsu-btn bsu-btn-outline",
-                onClick: () => {
-                  setIsDrawerOpen(false);
-                  handleLoginClick();
-                },
-                children: "Log In"
-              }
-            ),
-            (directorySignupHref || erpSignupHref) && /* @__PURE__ */ jsx(
-              Link,
-              {
-                href: erpSignupHref ?? directorySignupHref ?? "#",
-                target: "_blank",
-                rel: "noopener noreferrer",
-                className: "bsu-btn bsu-btn-solid",
-                children: "Signup"
-              }
-            )
-          ] })
+          ] }) : /* @__PURE__ */ jsx(Fragment, { children: /* @__PURE__ */ jsx(
+            "button",
+            {
+              type: "button",
+              className: "bsu-btn bsu-btn-outline",
+              onClick: () => {
+                setIsDrawerOpen(false);
+                handleLoginClick();
+              },
+              children: "Log In"
+            }
+          ) })
         }
       )
     ] })
